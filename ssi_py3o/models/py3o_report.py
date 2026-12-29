@@ -46,6 +46,12 @@ _ODF_NS = {
 
 
 def _clark(prefix, local):
+    """Return the Clark notation of an ODF qualified name.
+
+    :param prefix: namespace prefix, a key of ``_ODF_NS``
+    :param local: local tag or attribute name
+    :return: string in ``{namespace-uri}local`` form
+    """
     return "{%s}%s" % (_ODF_NS[prefix], local)
 
 
@@ -412,6 +418,12 @@ class Py3oReport(models.TransientModel):
             return report_bytes
 
     def _py3o_sniff_mimetype(self, zip_bytes):
+        """Read the ``mimetype`` entry of an ODF package.
+
+        :param zip_bytes: content of the package as bytes
+        :return: the stripped mimetype string, or ``None`` when the bytes are
+            not a zip archive or carry no ``mimetype`` entry
+        """
         try:
             with ZipFile(BytesIO(zip_bytes)) as zf:
                 return zf.read("mimetype").decode("utf-8", errors="ignore").strip()
@@ -419,6 +431,20 @@ class Py3oReport(models.TransientModel):
             return None
 
     def _py3o_merge_base_template(self, report_bytes, base_bytes, prefix="sbt_"):
+        """Merge the letterhead of a base template into a report template.
+
+        Only ``styles.xml``, ``META-INF/manifest.xml`` and the images used by
+        the letterhead are rewritten. A report master page takes the header
+        and footer of the base master page with the same name, else of
+        ``Standard``, else of the first base master page. Styles, font faces
+        and images referenced by the merged nodes are imported as well.
+
+        :param report_bytes: content of the report ODT template
+        :param base_bytes: content of the base (letterhead) ODT template
+        :param prefix: prefix added to the names of imported styles
+        :return: content of the merged ODT, or ``report_bytes`` unchanged
+            when there is nothing to merge
+        """
         report_zip_in = ZipFile(BytesIO(report_bytes))
         base_zip_in = ZipFile(BytesIO(base_bytes))
 
@@ -567,6 +593,12 @@ class Py3oReport(models.TransientModel):
         return None
 
     def _py3o_collect_style_refs(self, elements, attrs):
+        """Collect the style names referenced by elements and their children.
+
+        :param elements: iterable of XML elements to scan
+        :param attrs: attribute names (Clark notation) that hold a style name
+        :return: set of referenced style names
+        """
         names = set()
         for el in elements:
             for node in el.iter():
@@ -616,6 +648,21 @@ class Py3oReport(models.TransientModel):
         seed_elements,
         prefix,
     ):
+        """Copy base styles into the report under prefixed names.
+
+        The imported definitions lose ``style:display-name`` and
+        ``style:master-page-name``. References to them inside
+        ``seed_elements`` and inside the definitions themselves are rewritten
+        in place, and an earlier import with the same prefixed name is
+        replaced.
+
+        :param import_map: result of ``_py3o_build_style_import_map``
+        :param report_common_styles: ``office:styles`` element of the report
+        :param report_auto_styles: ``office:automatic-styles`` element of the
+            report
+        :param seed_elements: nodes already copied into the report
+        :param prefix: prefix added to each imported style name
+        """
         if not import_map:
             return
         rename_map = {name: prefix + name for name in import_map}
@@ -664,6 +711,15 @@ class Py3oReport(models.TransientModel):
             target.append(new_def)
 
     def _py3o_merge_font_faces(self, report_font_decls, base_font_decls):
+        """Add the base font faces that the report does not declare yet.
+
+        Font faces are matched by ``style:name``; the report's own definition
+        is kept when both documents declare the same name.
+
+        :param report_font_decls: ``office:font-face-decls`` of the report,
+            modified in place
+        :param base_font_decls: ``office:font-face-decls`` of the base
+        """
         if report_font_decls is None or base_font_decls is None:
             return
         name_attr = _clark("style", "name")
@@ -677,6 +733,19 @@ class Py3oReport(models.TransientModel):
     def _py3o_merge_images(
         self, seed_elements, report_zip_in, base_zip_in, new_zip_entries, manifest_root
     ):
+        """Queue the base images used by the merged header and footer.
+
+        An image whose path already holds different content in the report is
+        renamed to ``Pictures/sbt_<n>.<ext>`` and its ``xlink:href`` is
+        updated. Images missing from the base package are skipped.
+
+        :param seed_elements: nodes copied from the base template
+        :param report_zip_in: ``ZipFile`` of the report template
+        :param base_zip_in: ``ZipFile`` of the base template
+        :param new_zip_entries: dict of ``{path: bytes}`` to write, filled
+            in place
+        :param manifest_root: root of the report manifest, updated in place
+        """
         href_attr = _clark("xlink", "href")
         image_tag = _clark("draw", "image")
         report_names = set(report_zip_in.namelist())
@@ -709,6 +778,11 @@ class Py3oReport(models.TransientModel):
                 self._py3o_add_manifest_entry(manifest_root, target_name)
 
     def _py3o_add_manifest_entry(self, manifest_root, path):
+        """Declare a file in the ODF manifest unless it is already listed.
+
+        :param manifest_root: root element of ``META-INF/manifest.xml``
+        :param path: path of the file inside the package
+        """
         full_path_attr = _clark("manifest", "full-path")
         for entry in manifest_root:
             if entry.get(full_path_attr) == path:
@@ -719,6 +793,16 @@ class Py3oReport(models.TransientModel):
         entry.set(_clark("manifest", "media-type"), media_type or "")
 
     def _py3o_write_merged_zip(self, report_zip_in, overrides):
+        """Build a new ODF package from the report and the replaced entries.
+
+        The ``mimetype`` entry is written first and uncompressed, as ODF
+        requires.
+
+        :param report_zip_in: ``ZipFile`` of the report template
+        :param overrides: dict of ``{path: bytes}`` replacing or adding
+            entries
+        :return: content of the new package as bytes
+        """
         out = BytesIO()
         with ZipFile(out, "w") as zf:
             zf.writestr(

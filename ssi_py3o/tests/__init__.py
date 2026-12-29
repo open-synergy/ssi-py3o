@@ -2,6 +2,7 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
+from . import common
 from . import test_base_template
 from . import test_base_template_resolution
 from . import test_html_text

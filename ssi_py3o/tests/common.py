@@ -171,12 +171,25 @@ LOGO_PNG_BYTES = b"\x89PNG\r\n\x1a\nFAKE-BASE-LOGO-BYTES-FOR-TESTS"
 
 
 def base_odt():
+    """Build the letterhead ODT fixture used as base template.
+
+    It has a header, a footer with page numbers, a logo image, its own
+    font and styles whose names collide with those of ``report_odt``.
+
+    :return: content of the ODT package as bytes
+    """
     return _build_odt(
         BASE_STYLES_XML, extra_files={"Pictures/logo.png": LOGO_PNG_BYTES}
     )
 
 
 def report_odt(extra_files=None):
+    """Build a landscape report ODT fixture without header or footer.
+
+    :param extra_files: optional dict of ``{path: bytes}`` added to the
+        package and declared in the manifest
+    :return: content of the ODT package as bytes
+    """
     return _build_odt(REPORT_STYLES_XML, extra_files=extra_files)
 
 
