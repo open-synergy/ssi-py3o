@@ -378,6 +378,17 @@ class Py3oReport(models.TransientModel):
     # margins always stay the report's own (see _py3o_merge_page_layout).
 
     def get_template(self, model_instance):
+        """Prepare the template bytes before py3o renders them.
+
+        Applies the includes, registers the styles that ``get_html_text``
+        needs, checks the fonts, and merges the letterhead of the base
+        template. A sub-report never gets a letterhead. A failed merge is
+        logged and the unmerged template is used, unless the context key
+        ``py3o_base_template_strict`` is set.
+
+        :param model_instance: records being printed
+        :return: bytes of the prepared template
+        """
         report_bytes = super().get_template(model_instance)
         report_bytes = self._py3o_apply_includes(report_bytes)
         report_bytes = self._py3o_ensure_html_table_style(report_bytes)
@@ -819,11 +830,26 @@ class Py3oReport(models.TransientModel):
     # EXTRA FUNCTIONS
     @api.model
     def _get_config_param(self, key):
+        """Return a system parameter, read with superuser rights.
+
+        Available in templates as ``parameter_value``.
+
+        :param key: key of the ``ir.config_parameter``
+        :return: the parameter value, or an empty string if it is not set
+        """
         obj_config_param = self.env["ir.config_parameter"].sudo()
         return obj_config_param.get_param(key, "")
 
     @api.model
     def _get_selection_label(self, rec, field_name):
+        """Return the label of the current value of a selection field.
+
+        Available in templates as ``selection_label``.
+
+        :param rec: record that holds the field
+        :param field_name: name of the selection field, may be related
+        :return: the label, or ``-`` if the value matches no option
+        """
         result = "-"
         field = rec._fields[field_name]
         if field.related_field:
@@ -2715,6 +2741,17 @@ class Py3oReport(models.TransientModel):
 
     @api.model
     def _get_parser_context(self, model_instance, data):
+        """Extend the render context with helpers and the report parser.
+
+        Adds ``parameter_value``, ``selection_label`` and ``get_html_text``.
+        ``parser`` is added according to ``parser_state`` of the report:
+        from ``parser_code``, or from the file at ``parser_loc``.
+
+        :param model_instance: records being printed
+        :param data: report data
+        :return: the render context
+        :raises UserError: if the parser code cannot be executed
+        """
         _super = super(Py3oReport, self)
         res = _super._get_parser_context(model_instance, data)
         # EXTRA FUNCTIONS

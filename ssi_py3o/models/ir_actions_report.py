@@ -73,10 +73,21 @@ class IrActionsReport(models.Model):
         "py3o_template_fallback",
     )
     def _compute_py3o_is_odt_template(self):
+        """Flag the reports whose py3o template is an ODT package.
+
+        The value follows ``_py3o_check_is_odt_template`` for each record.
+        """
         for report in self:
             report.py3o_is_odt_template = report._py3o_check_is_odt_template()
 
     def _py3o_check_is_odt_template(self):
+        """Tell whether the template of this report is an ODT file.
+
+        The linked ``py3o.template`` decides by its ``filetype``. Without
+        one, the extension of ``py3o_template_fallback`` must be ``.odt``.
+
+        :return: ``True`` if the template is ODT, otherwise ``False``
+        """
         self.ensure_one()
         if self.py3o_template_id:
             return self.py3o_template_id.filetype == "odt"

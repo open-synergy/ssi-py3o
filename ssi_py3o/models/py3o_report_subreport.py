@@ -83,6 +83,14 @@ Solution: %s
         if self.env.context.get("py3o_in_subreport"):
 
             def subreport(report_name, records=None):
+                """Refuse a ``subreport`` call made inside a sub-report.
+
+                Template call: ``subreport('<report_name>', <recordset>)``.
+
+                :param report_name: ``report_name`` of the sub-report
+                :param records: recordset the sub-report would print
+                :raises UserError: always
+                """
                 self._py3o_subreport_error(
                     report_name,
                     _("A sub-report cannot call another sub-report"),
@@ -94,6 +102,14 @@ Solution: %s
         requests = _SUBREPORT_REQUESTS.setdefault(self._py3o_subreport_key(), [])
 
         def subreport(report_name, records):
+            """Insert the sub-report ``report_name`` printed for ``records``.
+
+            Template call: ``subreport('<report_name>', <recordset>)``.
+
+            :param report_name: ``report_name`` of the sub-report
+            :param records: recordset the sub-report prints
+            :return: token replaced by the sub-report after rendering
+            """
             requests.append((report_name, records))
             return "[[py3o_subreport:%d]]" % (len(requests) - 1)
 
