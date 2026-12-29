@@ -6,13 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-py3o-14/"
+"ssi_py3o/id/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Language: id\n"
+"PO-Revision-Date: 2026-12-29 15:16+0000\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
@@ -24,6 +27,11 @@ msgid ""
 "Problem: %s (sub-report '%s')\n"
 "Solution: %s\n"
 msgstr ""
+"\n"
+"Konteks: Menyisipkan sub-laporan py3o ke laporan '%s'\n"
+"ID Basis Data: %s\n"
+"Masalah: %s (sub-laporan '%s')\n"
+"Solusi: %s\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
@@ -35,6 +43,11 @@ msgid ""
 "Problem: %s (include code '%s')\n"
 "Solution: %s\n"
 msgstr ""
+"\n"
+"Konteks: Menyisipkan sub-templat py3o ke laporan '%s'\n"
+"ID Basis Data: %s\n"
+"Masalah: %s (kode sisipan '%s')\n"
+"Solusi: %s\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_template.py:0
@@ -46,6 +59,11 @@ msgid ""
 "Problem: Include code '%s' has an invalid format\n"
 "Solution: Use only lowercase letters, digits and underscore, starting with a letter\n"
 msgstr ""
+"\n"
+"Konteks: Mengatur kode sisipan templat py3o\n"
+"ID Basis Data: %s\n"
+"Masalah: Kode sisipan '%s' formatnya tidak valid\n"
+"Solusi: Gunakan hanya huruf kecil, angka, dan garis bawah, diawali huruf\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_template.py:0
@@ -57,6 +75,11 @@ msgid ""
 "Problem: Include code '%s' is already used by another template\n"
 "Solution: Choose an include code that is not used yet\n"
 msgstr ""
+"\n"
+"Konteks: Mengatur kode sisipan templat py3o\n"
+"ID Basis Data: %s\n"
+"Masalah: Kode sisipan '%s' sudah dipakai templat lain\n"
+"Solusi: Pilih kode sisipan yang belum dipakai\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_template.py:0
@@ -66,36 +89,39 @@ msgid ""
 "Problem: Include code '%s' is already used by template '%s'\n"
 "Solution: Choose an include code that is not used yet\n"
 msgstr ""
+"\n"
+"Masalah: Kode sisipan '%s' sudah dipakai templat '%s'\n"
+"Solusi: Pilih kode sisipan yang belum dipakai\n"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "A sub-report cannot call another sub-report"
-msgstr ""
+msgstr "Sub-laporan tidak boleh memanggil sub-laporan lain"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Ask an administrator for access to the sub-report"
-msgstr ""
+msgstr "Minta akses ke sub-laporan kepada administrator"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Check the template of the calling report"
-msgstr ""
+msgstr "Periksa templat laporan pemanggil"
 
 #. module: ssi_py3o
 #: model:ir.model,name:ssi_py3o.model_res_company
 msgid "Companies"
-msgstr ""
+msgstr "Perusahaan"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/ir_actions_report.py:0
 #: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__default
 #, python-format
 msgid "Default"
-msgstr ""
+msgstr "Bawaan"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_res_company__py3o_base_template_id
@@ -104,6 +130,9 @@ msgid ""
 "using an ODT template, unless the report defines its own 'Py3o Base "
 "Template' or opts out with 'No Base Template'."
 msgstr ""
+"Templat ODT bawaan yang header/footer-nya digabungkan ke setiap laporan py3o "
+"bertemplat ODT, kecuali laporan itu menetapkan 'Templat Dasar Py3o' sendiri "
+"atau memilih 'Tanpa Templat Dasar'."
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__display_name
@@ -111,13 +140,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__display_name
 #: model:ir.model.fields,field_description:ssi_py3o.field_res_company__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Fix the report name in the subreport() call"
-msgstr ""
+msgstr "Perbaiki nama laporan pada pemanggilan subreport()"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__id
@@ -125,7 +154,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__id
 #: model:ir.model.fields,field_description:ssi_py3o.field_res_company__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_py3o_template__include_code
@@ -135,6 +164,10 @@ msgid ""
 "the py3o function field subtemplate('<code>'). Must be unique and match "
 "[a-z][a-z0-9_]*. Leave empty if the template is not meant to be inserted."
 msgstr ""
+"Pengenal yang membuat templat ODT ini dapat disisipkan ke badan laporan ODT "
+"py3o lain. Laporan menariknya dengan paragraf yang hanya berisi field fungsi "
+"py3o subtemplate('<code>'). Wajib unik dan sesuai [a-z][a-z0-9_]*. Kosongkan "
+"bila templat tidak dimaksudkan untuk disisipkan."
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_no_base_template
@@ -142,17 +175,19 @@ msgid ""
 "If checked, this report is never merged with a base template (letterhead), "
 "even if one is set on the report or on the company."
 msgstr ""
+"Bila dicentang, laporan ini tidak pernah digabungkan dengan templat dasar "
+"(kop surat), meskipun templat dasar ditetapkan pada laporan atau perusahaan."
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__include_code
 msgid "Include Code"
-msgstr ""
+msgstr "Kode Sisipan"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_template.py:0
 #, python-format
 msgid "Include code already used"
-msgstr ""
+msgstr "Kode sisipan sudah dipakai"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report____last_update
@@ -160,37 +195,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template____last_update
 #: model:ir.model.fields,field_description:ssi_py3o.field_res_company____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/ir_actions_report.py:0
 #: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__loc
 #, python-format
 msgid "Location"
-msgstr ""
+msgstr "Lokasi"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Nested includes are not supported; remove the marker"
-msgstr ""
+msgstr "Sisipan bersarang tidak didukung; hapus penandanya"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_no_base_template
 msgid "No Base Template"
-msgstr ""
+msgstr "Tanpa Templat Dasar"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "No py3o report has this name"
-msgstr ""
+msgstr "Tidak ada laporan py3o dengan nama ini"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "No py3o template has this include code"
-msgstr ""
+msgstr "Tidak ada templat py3o dengan kode sisipan ini"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_base_template_id
@@ -198,12 +233,14 @@ msgid ""
 "ODT template whose header/footer is merged into this report when rendered. "
 "Leave empty to fall back to the company's 'Py3o Base Template (Letterhead)'."
 msgstr ""
+"Templat ODT yang header/footer-nya digabungkan ke laporan ini saat dirender. "
+"Kosongkan untuk memakai 'Templat Dasar Py3o (Kop Surat)' milik perusahaan."
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Only ODT reports can be inserted as sub-report"
-msgstr ""
+msgstr "Hanya laporan ODT yang dapat disisipkan sebagai sub-laporan"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/ir_actions_report.py:0
@@ -211,13 +248,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__code
 #, python-format
 msgid "Parser Code (Python)"
-msgstr ""
+msgstr "Kode Parser (Python)"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report.py:0
 #, python-format
 msgid "Parser class 'Parser' not found in parser code."
-msgstr ""
+msgstr "Class parser 'Parser' tidak ditemukan dalam kode parser."
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report.py:0
@@ -226,17 +263,19 @@ msgid ""
 "Parser execution error:\n"
 "%s"
 msgstr ""
+"Galat eksekusi parser:\n"
+"%s"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__parser_loc
 msgid "Parser location"
-msgstr ""
+msgstr "Lokasi parser"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Pass a recordset of the model of the sub-report"
-msgstr ""
+msgstr "Berikan recordset dari model sub-laporan"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_loc
@@ -244,43 +283,46 @@ msgid ""
 "Path to the parser location. Beginning of the path must be start               with the module name!\n"
 " Like this: {module name}/{path to the               parser.py file}"
 msgstr ""
+"Path ke lokasi parser. Awal path harus dimulai               dengan nama "
+"modul!\n"
+" Seperti ini: {module name}/{path to the               parser.py file}"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Put the content to insert in the sub-template body"
-msgstr ""
+msgstr "Letakkan konten yang akan disisipkan di badan sub-templat"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Put the subreport() field in a paragraph of its own"
-msgstr ""
+msgstr "Letakkan field subreport() dalam paragrafnya sendiri"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_base_template_id
 msgid "Py3o Base Template"
-msgstr ""
+msgstr "Templat Dasar Py3o"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_res_company__py3o_base_template_id
 msgid "Py3o Base Template (Letterhead)"
-msgstr ""
+msgstr "Templat Dasar Py3o (Kop Surat)"
 
 #. module: ssi_py3o
 #: model_terms:ir.ui.view,arch_db:ssi_py3o.view_company_form
 msgid "Py3o Report"
-msgstr ""
+msgstr "Laporan Py3o"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_is_odt_template
 msgid "Py3o Template Is ODT"
-msgstr ""
+msgstr "Templat Py3o Berformat ODT"
 
 #. module: ssi_py3o
 #: model:ir.model,name:ssi_py3o.model_py3o_template
 msgid "Py3o template"
-msgstr ""
+msgstr "Templat Py3o"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_code
@@ -288,6 +330,8 @@ msgid ""
 "Python code defined as parser. Must define a 'Parser' class with "
 "__init__(self, env, docs)"
 msgstr ""
+"Kode Python yang didefinisikan sebagai parser. Wajib mendefinisikan class "
+"'Parser' dengan __init__(self, env, docs)"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
@@ -295,23 +339,23 @@ msgstr ""
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Re-upload a valid ODT file to the sub-template"
-msgstr ""
+msgstr "Unggah ulang berkas ODT yang valid ke sub-templat"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "Remove the subreport() call from the sub-report template"
-msgstr ""
+msgstr "Hapus pemanggilan subreport() dari templat sub-laporan"
 
 #. module: ssi_py3o
 #: model:ir.model,name:ssi_py3o.model_ir_actions_report
 msgid "Report Action"
-msgstr ""
+msgstr "Aksi Laporan"
 
 #. module: ssi_py3o
 #: model:ir.model,name:ssi_py3o.model_py3o_report
 msgid "Report Py30"
-msgstr ""
+msgstr "Laporan Py30"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_state
@@ -321,23 +365,27 @@ msgid ""
 "- Parser Code (Python): Define custom parser using Python code\n"
 "- Location: Specify the path to an external parser file"
 msgstr ""
+"Pilih metode konfigurasi parser:\n"
+"- Bawaan: Gunakan parser standar\n"
+"- Kode Parser (Python): Tentukan parser kustom memakai kode Python\n"
+"- Lokasi: Tentukan path ke berkas parser eksternal"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Set the include code on the sub-template or fix the marker"
-msgstr ""
+msgstr "Atur kode sisipan pada sub-templat atau perbaiki penandanya"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__parser_state
 msgid "State of Parser"
-msgstr ""
+msgstr "Status Parser"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report.py:0
 #, python-format
 msgid "Syntax Error in parser file: %s"
-msgstr ""
+msgstr "Galat sintaks pada berkas parser: %s"
 
 #. module: ssi_py3o
 #: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_is_odt_template
@@ -347,99 +395,105 @@ msgid ""
 " only applies when this is True: 'fodt' (flat XML) is not a zip package, so "
 "it is never considered ODT here."
 msgstr ""
+"Penanda teknis yang menunjukkan apakah TEMPLAT py3o (bukan format keluaran) "
+"yang dipakai laporan ini adalah paket ODT (teks ODF terkompresi zip). "
+"Penggabungan templat dasar hanya berlaku bila nilainya True: 'fodt' (XML "
+"datar) bukan paket zip, sehingga tidak pernah dianggap ODT di sini."
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The calling report is not an ODT file"
-msgstr ""
+msgstr "Laporan pemanggil bukan berkas ODT"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The rendered report is a damaged ODT package"
-msgstr ""
+msgstr "Laporan hasil render adalah paket ODT yang rusak"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The sub-report prints '%s' but got '%s'"
-msgstr ""
+msgstr "Sub-laporan mencetak '%s' tetapi menerima '%s'"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The sub-report template is not an ODT file"
-msgstr ""
+msgstr "Templat sub-laporan bukan berkas ODT"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template body is empty"
-msgstr ""
+msgstr "Badan sub-templat kosong"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template contains another include marker"
-msgstr ""
+msgstr "Sub-templat berisi penanda sisipan lain"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template has no text body"
-msgstr ""
+msgstr "Sub-templat tidak memiliki badan teks"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template is a damaged ODT package"
-msgstr ""
+msgstr "Sub-templat adalah paket ODT yang rusak"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template is not an ODT file with content"
-msgstr ""
+msgstr "Sub-templat bukan berkas ODT yang berisi konten"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The sub-template references missing image %s"
-msgstr ""
+msgstr "Sub-templat merujuk gambar yang tidak ada: %s"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The subreport() call is not alone in its paragraph"
-msgstr ""
+msgstr "Pemanggilan subreport() tidak berdiri sendiri dalam paragrafnya"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "The subtemplate() field is not valid"
-msgstr ""
+msgstr "Field subtemplate() tidak valid"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "The user is not allowed to print this sub-report"
-msgstr ""
+msgstr "Pengguna tidak diizinkan mencetak sub-laporan ini"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Upload an ODT file to the sub-template"
-msgstr ""
+msgstr "Unggah berkas ODT ke sub-templat"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_include.py:0
 #, python-format
 msgid "Use subtemplate('<code>') with a literal code, alone in its paragraph"
 msgstr ""
+"Gunakan subtemplate('<code>') dengan kode literal, berdiri sendiri dalam "
+"paragrafnya"
 
 #. module: ssi_py3o
 #: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
 #, python-format
 msgid "subreport() works only in ODT report templates"
-msgstr ""
+msgstr "subreport() hanya berfungsi di templat laporan ODT"
