@@ -104,6 +104,10 @@ class TestOdfMerge(YamlTransactionCase):
         return None
 
     def test_header_injected(self):
+        """Put the base template header into the report master page.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         mp = self._master_page(styles_root)
@@ -112,6 +116,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertIn("ACME LETTERHEAD", "".join(header.itertext()))
 
     def test_report_geometry_survives(self):
+        """Keep the report page size, orientation and side margin.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         props = self._page_layout(styles_root).find(
@@ -122,6 +130,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(props.get(_q("fo", "margin-left")), "2cm")
 
     def test_margins_copied(self):
+        """Take the top and bottom page margins from the base template.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         props = self._page_layout(styles_root).find(
@@ -131,6 +143,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(props.get(_q("fo", "margin-bottom")), "0.7874in")
 
     def test_header_style_reserves_space(self):
+        """Copy the header style and keep the ODF child order.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         page_layout = self._page_layout(styles_root)
@@ -150,6 +166,13 @@ class TestOdfMerge(YamlTransactionCase):
         )
 
     def test_style_collision(self):
+        """Rename base styles that collide with report style names.
+
+        The report's own ``P1`` stays as it is, and the merged header
+        refers to the renamed ``sbt_`` styles, including their parent.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
 
@@ -180,6 +203,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(sbt_p1.get(_q("style", "parent-style-name")), "sbt_Header")
 
     def test_font_faces(self):
+        """Declare the fonts of both templates under their own names.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         font_decls = styles_root.find(_q("office", "font-face-decls"))
@@ -189,6 +216,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertFalse(any(n.startswith("sbt_") for n in names if n))
 
     def test_image_copied(self):
+        """Copy the base template image and list it in the manifest.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         with ZipFile(BytesIO(merged)) as zf:
             self.assertIn("Pictures/logo.png", zf.namelist())
@@ -201,6 +232,13 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(entries.get("Pictures/logo.png"), "image/png")
 
     def test_image_collision(self):
+        """Rename a base image whose path the report already uses.
+
+        The report image keeps its bytes, and the header points at
+        the renamed copy of the base image.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         own_logo = b"REPORT-OWN-LOGO-DIFFERENT-BYTES"
         report_bytes = report_odt(extra_files={"Pictures/logo.png": own_logo})
         merged = self._merge(report_bytes=report_bytes)
@@ -217,6 +255,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(image.get(_q("xlink", "href")), new_images[0])
 
     def test_mimetype_first_and_stored(self):
+        """Keep ``mimetype`` as the first, uncompressed zip entry.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         with ZipFile(BytesIO(merged)) as zf:
             first = zf.infolist()[0]
@@ -229,6 +271,10 @@ class TestOdfMerge(YamlTransactionCase):
             )
 
     def test_master_page_child_order(self):
+        """Order the master page children as header, then footer.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged = self._merge()
         styles_root = self._styles_of(merged)
         mp = self._master_page(styles_root)
@@ -236,6 +282,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(tags, [_q("style", "header"), _q("style", "footer")])
 
     def test_idempotent(self):
+        """Leave ``styles.xml`` unchanged when merging a second time.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         merged_once = self._merge()
         merged_twice = self._merge(report_bytes=merged_once)
         styles_once = etree.tostring(self._styles_of(merged_once))
@@ -244,6 +294,10 @@ class TestOdfMerge(YamlTransactionCase):
         self.assertEqual(styles_once, styles_twice)
 
     def test_skip_non_odt_template(self):
+        """Keep the report template when it is not an ODT file.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         template_data = base64.b64encode(report_odt())
         base_template_data = base64.b64encode(base_odt())
         report = self._create_report(py3o_filetype="pdf", template_data=template_data)
