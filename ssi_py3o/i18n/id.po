@@ -1,0 +1,445 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_py3o
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Insert py3o sub-report into report '%s'\n"
+"Database ID: %s\n"
+"Problem: %s (sub-report '%s')\n"
+"Solution: %s\n"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Insert py3o sub-template into report '%s'\n"
+"Database ID: %s\n"
+"Problem: %s (include code '%s')\n"
+"Solution: %s\n"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set include code of py3o template\n"
+"Database ID: %s\n"
+"Problem: Include code '%s' has an invalid format\n"
+"Solution: Use only lowercase letters, digits and underscore, starting with a letter\n"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set include code of py3o template\n"
+"Database ID: %s\n"
+"Problem: Include code '%s' is already used by another template\n"
+"Solution: Choose an include code that is not used yet\n"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Problem: Include code '%s' is already used by template '%s'\n"
+"Solution: Choose an include code that is not used yet\n"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "A sub-report cannot call another sub-report"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Ask an administrator for access to the sub-report"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Check the template of the calling report"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model,name:ssi_py3o.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/ir_actions_report.py:0
+#: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__default
+#, python-format
+msgid "Default"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_res_company__py3o_base_template_id
+msgid ""
+"Default ODT template whose header/footer is merged into every py3o report "
+"using an ODT template, unless the report defines its own 'Py3o Base "
+"Template' or opts out with 'No Base Template'."
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_report__display_name
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__display_name
+#: model:ir.model.fields,field_description:ssi_py3o.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Fix the report name in the subreport() call"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_report__id
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__id
+#: model:ir.model.fields,field_description:ssi_py3o.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_py3o_template__include_code
+msgid ""
+"Identifier that makes this ODT template insertable into the body of other "
+"py3o ODT reports. A report pulls it in with a paragraph that contains only "
+"the py3o function field subtemplate('<code>'). Must be unique and match "
+"[a-z][a-z0-9_]*. Leave empty if the template is not meant to be inserted."
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_no_base_template
+msgid ""
+"If checked, this report is never merged with a base template (letterhead), "
+"even if one is set on the report or on the company."
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template__include_code
+msgid "Include Code"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_template.py:0
+#, python-format
+msgid "Include code already used"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report____last_update
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_report____last_update
+#: model:ir.model.fields,field_description:ssi_py3o.field_py3o_template____last_update
+#: model:ir.model.fields,field_description:ssi_py3o.field_res_company____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/ir_actions_report.py:0
+#: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__loc
+#, python-format
+msgid "Location"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Nested includes are not supported; remove the marker"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_no_base_template
+msgid "No Base Template"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "No py3o report has this name"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "No py3o template has this include code"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_base_template_id
+msgid ""
+"ODT template whose header/footer is merged into this report when rendered. "
+"Leave empty to fall back to the company's 'Py3o Base Template (Letterhead)'."
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Only ODT reports can be inserted as sub-report"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/ir_actions_report.py:0
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__parser_code
+#: model:ir.model.fields.selection,name:ssi_py3o.selection__ir_actions_report__parser_state__code
+#, python-format
+msgid "Parser Code (Python)"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report.py:0
+#, python-format
+msgid "Parser class 'Parser' not found in parser code."
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report.py:0
+#, python-format
+msgid ""
+"Parser execution error:\n"
+"%s"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__parser_loc
+msgid "Parser location"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Pass a recordset of the model of the sub-report"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_loc
+msgid ""
+"Path to the parser location. Beginning of the path must be start               with the module name!\n"
+" Like this: {module name}/{path to the               parser.py file}"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Put the content to insert in the sub-template body"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Put the subreport() field in a paragraph of its own"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_base_template_id
+msgid "Py3o Base Template"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_res_company__py3o_base_template_id
+msgid "Py3o Base Template (Letterhead)"
+msgstr ""
+
+#. module: ssi_py3o
+#: model_terms:ir.ui.view,arch_db:ssi_py3o.view_company_form
+msgid "Py3o Report"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__py3o_is_odt_template
+msgid "Py3o Template Is ODT"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model,name:ssi_py3o.model_py3o_template
+msgid "Py3o template"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_code
+msgid ""
+"Python code defined as parser. Must define a 'Parser' class with "
+"__init__(self, env, docs)"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Re-upload a valid ODT file to the sub-template"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "Remove the subreport() call from the sub-report template"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model,name:ssi_py3o.model_ir_actions_report
+msgid "Report Action"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model,name:ssi_py3o.model_py3o_report
+msgid "Report Py30"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__parser_state
+msgid ""
+"Select the parser configuration method:\n"
+"- Default: Use the standard parser\n"
+"- Parser Code (Python): Define custom parser using Python code\n"
+"- Location: Specify the path to an external parser file"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Set the include code on the sub-template or fix the marker"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,field_description:ssi_py3o.field_ir_actions_report__parser_state
+msgid "State of Parser"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report.py:0
+#, python-format
+msgid "Syntax Error in parser file: %s"
+msgstr ""
+
+#. module: ssi_py3o
+#: model:ir.model.fields,help:ssi_py3o.field_ir_actions_report__py3o_is_odt_template
+msgid ""
+"Technical flag telling whether the py3o TEMPLATE (not the output format) "
+"used by this report is an ODT (zipped ODF text) package. Base template merge"
+" only applies when this is True: 'fodt' (flat XML) is not a zip package, so "
+"it is never considered ODT here."
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The calling report is not an ODT file"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The rendered report is a damaged ODT package"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The sub-report prints '%s' but got '%s'"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The sub-report template is not an ODT file"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template body is empty"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template contains another include marker"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template has no text body"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template is a damaged ODT package"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template is not an ODT file with content"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The sub-template references missing image %s"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The subreport() call is not alone in its paragraph"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "The subtemplate() field is not valid"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "The user is not allowed to print this sub-report"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Upload an ODT file to the sub-template"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_include.py:0
+#, python-format
+msgid "Use subtemplate('<code>') with a literal code, alone in its paragraph"
+msgstr ""
+
+#. module: ssi_py3o
+#: code:addons/ssi_py3o/models/py3o_report_subreport.py:0
+#, python-format
+msgid "subreport() works only in ODT report templates"
+msgstr ""
