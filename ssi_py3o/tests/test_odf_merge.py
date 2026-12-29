@@ -5,8 +5,8 @@
 odoo-development-unit-test): the ODF merge engine operates on raw zip bytes
 and XML, not on Odoo records — there is no `model`/`values`/`assert` in
 odoo-yaml-test that can express "element <style:header> in the merged
-styles.xml contains text X". This file is therefore a plain TransactionCase,
-mirroring the existing pattern in ssi_account_move_py3o_report/tests/.
+styles.xml contains text X". The tests are therefore plain Python methods on
+top of YamlTransactionCase, as in test_subreport.py.
 
 CI runs on Python 3.6 — no walrus operator (`:=`).
 """
@@ -16,8 +16,9 @@ from unittest import mock
 from zipfile import ZipFile
 
 from lxml import etree
+from odoo_yaml_test import YamlTransactionCase
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import tagged
 
 from .common import LOGO_PNG_BYTES, base_odt, content_odt, report_odt
 
@@ -33,34 +34,70 @@ NS = {
 
 
 def _q(prefix, local):
+    """Return the Clark notation name of ``local`` in the ``prefix`` namespace.
+
+    :param prefix: namespace prefix, a key of ``NS``
+    :param local: local name of the element or attribute
+    :return: ``{namespace-uri}local``
+    """
     return "{%s}%s" % (NS[prefix], local)
 
 
 @tagged("post_install", "-at_install")
-class TestOdfMerge(TransactionCase):
+class TestOdfMerge(YamlTransactionCase):
+    """Cover the ODF merge engine of ``py3o.report``.
+
+    Pure Python: the assertions read the zip entries and XML of ODT
+    packages, which ``odoo-yaml-test`` cannot express (see ``common.py``).
+    """
+
     def setUp(self):
+        """Set up an empty ``py3o.report`` recordset to call helpers on."""
         super().setUp()
         # None of the merge helpers read `self` — an empty recordset is
         # enough to call them.
         self.engine = self.env["py3o.report"]
 
     def _merge(self, report_bytes=None, base_bytes=None):
+        """Merge a base template into a report template.
+
+        :param report_bytes: report ODT bytes, default ``report_odt()``
+        :param base_bytes: base template ODT bytes, default ``base_odt()``
+        :return: the merged ODT bytes
+        """
         return self.engine._py3o_merge_base_template(
             report_bytes if report_bytes is not None else report_odt(),
             base_bytes if base_bytes is not None else base_odt(),
         )
 
     def _styles_of(self, merged_bytes):
+        """Parse the ``styles.xml`` of an ODT package.
+
+        :param merged_bytes: ODT package bytes
+        :return: the lxml root element of ``styles.xml``
+        """
         with ZipFile(BytesIO(merged_bytes)) as zf:
             return etree.fromstring(zf.read("styles.xml"))
 
     def _master_page(self, styles_root, name="Standard"):
+        """Find a master page by name.
+
+        :param styles_root: root element of ``styles.xml``
+        :param name: ``style:name`` of the master page
+        :return: the ``style:master-page`` element, or ``None``
+        """
         for mp in styles_root.iter(_q("style", "master-page")):
             if mp.get(_q("style", "name")) == name:
                 return mp
         return None
 
     def _page_layout(self, styles_root, name="Mpm1"):
+        """Find a page layout by name.
+
+        :param styles_root: root element of ``styles.xml``
+        :param name: ``style:name`` of the page layout
+        :return: the ``style:page-layout`` element, or ``None``
+        """
         for pl in styles_root.iter(_q("style", "page-layout")):
             if pl.get(_q("style", "name")) == name:
                 return pl
@@ -221,6 +258,12 @@ class TestOdfMerge(TransactionCase):
         self.assertEqual(result, base64.b64decode(template_data))
 
     def test_fail_open(self):
+        """Keep the report template when the base template is corrupt.
+
+        The error is logged, and raised only in strict mode.
+
+        Pure Python, trigger P4 and P6 (L-05, L-07, L-08, L-17).
+        """
         template_data = base64.b64encode(report_odt())
         report = self._create_report(py3o_filetype="pdf", template_data=template_data)
         report.py3o_base_template_id = self._create_template(
@@ -238,6 +281,10 @@ class TestOdfMerge(TransactionCase):
             )
 
     def test_extender_registers_company(self):
+        """Add the current company to the parser context as fallback.
+
+        Pure Python, trigger P4 (L-05, L-07, L-08).
+        """
         template_data = base64.b64encode(report_odt())
         report = self._create_report(py3o_filetype="pdf", template_data=template_data)
         py3o_report = self.env["py3o.report"].create(
@@ -672,11 +719,24 @@ class TestOdfMerge(TransactionCase):
     # -- helpers --------------------------------------------------------------
 
     def _create_template(self, name, filetype, template_data):
+        """Create a ``py3o.template`` record.
+
+        :param name: template name
+        :param filetype: template file type, e.g. ``odt``
+        :param template_data: base64 encoded template file
+        :return: the new ``py3o.template`` record
+        """
         return self.env["py3o.template"].create(
             {"name": name, "filetype": filetype, "py3o_template_data": template_data}
         )
 
     def _create_report(self, py3o_filetype, template_data):
+        """Create a py3o report action on ``res.partner``.
+
+        :param py3o_filetype: output file type of the report
+        :param template_data: base64 encoded ODT template file
+        :return: the new ``ir.actions.report`` record
+        """
         template = self._create_template("Report Template", "odt", template_data)
         return self.env["ir.actions.report"].create(
             {
