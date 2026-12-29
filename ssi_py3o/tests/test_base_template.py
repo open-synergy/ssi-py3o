@@ -9,5 +9,8 @@ from odoo.tests import tagged
 
 @tagged("post_install", "-at_install")
 class TestBaseTemplate(YamlTransactionCase):
+    """Cover ``py3o_is_odt_template`` of py3o ``ir.actions.report``."""
+
     def test_base_template(self):
+        """Run the YAML scenarios on detecting ODT report templates."""
         self.run_yaml_scenario("test_base_template.yaml")
